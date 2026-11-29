@@ -27,6 +27,12 @@ async function getHardwareInfo() {
     };
 }
 
+async function getUptime() {
+    const uptime = await si.time();
+
+    return uptime.uptime;
+}
+
 async function getSystemStats() {
     const cpu = await si.currentLoad();
     const memory = await si.mem();
@@ -48,4 +54,4 @@ async function getSystemStats() {
     };
 }
 
-module.exports = { getSystemStats, getGPUInfo, getHardwareInfo };
+module.exports = { getSystemStats, getGPUInfo, getHardwareInfo, getUptime };

@@ -1,5 +1,5 @@
 const { app, BrowserWindow, ipcMain } = require('electron');
-const { getSystemStats, getGPUInfo, getHardwareInfo } = require("./monitor");
+const { getSystemStats, getGPUInfo, getHardwareInfo, getUptime } = require("./monitor");
 const { getGPUUsage } = require("./gpu-windows");
 
 ipcMain.handle("get-system-stats", async () => {
@@ -16,6 +16,10 @@ ipcMain.handle("get-gpu-info", async () => {
 
 ipcMain.handle("get-hardware-info", async () => {
     return await getHardwareInfo();
+});
+
+ipcMain.handle("get-uptime", async () => {
+    return await getUptime();
 });
 
 function createWindow() {

@@ -131,9 +131,26 @@ async function loadHardwareInfo() {
     }
 }
 
+async function updateUptime() {
+    try {
+        const seconds = await window.tracky.getUptime();
+
+        const days = Math.floor(seconds / 86400);
+        const hours = Math.floor((seconds % 86400) / 3600);
+        const minutes = Math.floor((seconds % 3600) / 60);
+
+        document.getElementById("uptime-value").textContent = `${days}d ${hours}h ${minutes}m`;
+
+    } catch (error) {
+        console.error("Failed to retrieve uptime:", error);
+    }
+}
+
 updateMetrics();
 setInterval(updateMetrics, 1000);
 
 updateGPU();
 
 loadHardwareInfo();
+
+updateUptime();
