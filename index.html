@@ -3,6 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';">
         <title>Tracky - Your Personal Monitor</title>
         <link rel="stylesheet" href="styles.css">
     </head>
@@ -92,6 +93,11 @@
                             <div class="hardware-item">
                                 <p>MEMORY</p>
                                 <span id="hardware-ram">--</span>
+                            </div>
+
+                            <div class="hardware-item">
+                                <p>OPERATING SYSTEM</p>
+                                <span id="hardware-os">--</span>
                             </div>
                         </div>
                     </section>
