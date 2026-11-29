@@ -13,6 +13,20 @@ async function getGPUInfo() {
         }));
 }
 
+async function getHardwareInfo() {
+    const cpu = await si.cpu();
+    const memory = await si.mem();
+    const os = await si.osInfo();
+    const gpu = await getGPUInfo();
+
+    return {
+        cpu: cpu.brand,
+        gpu: gpu[0]?.name || "Unknown GPU",
+        ram: `${(memory.total / (1024 ** 3)).toFixed(1)} GB`,
+        os: `${os.distro} ${os.release}`
+    };
+}
+
 async function getSystemStats() {
     const cpu = await si.currentLoad();
     const memory = await si.mem();
@@ -34,4 +48,4 @@ async function getSystemStats() {
     };
 }
 
-module.exports = { getSystemStats, getGPUInfo };
+module.exports = { getSystemStats, getGPUInfo, getHardwareInfo };

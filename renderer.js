@@ -1,3 +1,5 @@
+let latestGPUUsage = 0;
+
 const ctx = document.getElementById("performance-chart");
 
 const performanceChart = new Chart(ctx, {
@@ -11,6 +13,22 @@ const performanceChart = new Chart(ctx, {
                 data: [],
                 borderColor: "#FFFFFF",
                 backgroundColor: "rgba(255, 255, 255, 0.08)",
+                fill: true,
+                tension: 0.3
+            },
+            {
+                label: "RAM",
+                data: [],
+                borderColor: "#A0A0A0",
+                backgroundColor: "rgba(160, 160, 160, 0.08)",
+                fill: true,
+                tension: 0.3
+            },
+            {
+                label: "GPU",
+                data: [],
+                borderColor: "#606060",
+                backgroundColor: "rgba(96, 96, 96, 0.08)",
                 fill: true,
                 tension: 0.3
             }
@@ -32,16 +50,20 @@ const performanceChart = new Chart(ctx, {
     }
 });
 
-function updatePerformanceChart(cpuUsage) {
+function updatePerformanceChart(cpuUsage, ramUsage, gpuUsage) {
     const chart = performanceChart;
 
     chart.data.labels.push("");
 
     chart.data.datasets[0].data.push(cpuUsage);
+    chart.data.datasets[1].data.push(ramUsage);
+    chart.data.datasets[2].data.push(gpuUsage);
 
-    if (chart.data.labels.length > 60) {
+    if (chart.data.labels.length > 30) {
         chart.data.labels.shift();
         chart.data.datasets[0].data.shift();
+        chart.data.datasets[1].data.shift();
+        chart.data.datasets[2].data.shift();
     }
 
     chart.update("none");
@@ -64,10 +86,11 @@ async function updateMetrics() {
         const stats = await window.tracky.getSystemStats();
 
         document.getElementById("cpu-value").textContent = stats.cpu;
-        updatePerformanceChart(stats.cpu);
         document.getElementById("ram-value").textContent = stats.ram;
         document.getElementById("download-value").textContent = formatSpeed(stats.download);
         document.getElementById("upload-value").textContent = formatSpeed(stats.upload);
+
+        updatePerformanceChart(stats.cpu, stats.ram, latestGPUUsage)
     } catch (error) {
         console.error("Failed to retrieve system stats:", error);
     }
@@ -84,28 +107,33 @@ async function updateGPU() {
             return;
         }
 
+        latestGPUUsage = usage;
         gpuElement.textContent = Math.round(usage);
     } catch (error) {
         console.error("GPU monitoring error:", error);
         document.getElementById("gpu-value").textContent = "--";
     } finally {
-        setTimeout(updateGPU, 6000);
+        setTimeout(updateGPU, 10000);
     }
 }
 
-async function testGPU() {
+async function loadHardwareInfo() {
     try {
-        const gpus = await window.tracky.getGPUInfo();
+        const hardware = await window.tracky.getHardwareInfo();
 
-        console.log("Tracky GPU information:", gpus);
+        document.getElementById("hardware-cpu").textContent = hardware.cpu;
+        document.getElementById("hardware-gpu").textContent = hardware.gpu;
+        document.getElementById("hardware-ram").textContent = hardware.ram;
+        document.getElementById("hardware-os").textContent = hardware.os;
+    
     } catch (error) {
-        console.error("GPU detection failed:", error);
+        console.error("Failed to load hardware info:", error);
     }
 }
-
-testGPU();
 
 updateMetrics();
 setInterval(updateMetrics, 1000);
 
 updateGPU();
+
+loadHardwareInfo();

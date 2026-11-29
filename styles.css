@@ -191,3 +191,43 @@ nav {
     font-size: 10px;
     letter-spacing: 2px;
 }
+
+.hardware {
+    margin-top: 32px;
+}
+
+.hardware h2 {
+    font-size: 20px;
+    font-weight: 500;
+    margin-top: 8px;
+    margin-bottom: 20px;
+    color: #D1B862;
+}
+
+.hardware-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid #25282D;
+    border-left: 1px solid #25282D;
+}
+
+.hardware-item {
+    padding: 20px;
+    border-right: 1px solid #25282D;
+    border-bottom: 1px solid #25282D;
+    min-width: 0;
+}
+
+.hardware-item p {
+    font-size: 11px;
+    color: #777;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.hardware-item span {
+    display: block;
+    font-size: 15px;
+    color: #FFFFFF;
+    overflow-wrap: anywhere;
+}
