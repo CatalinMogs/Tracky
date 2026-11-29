@@ -1,13 +1,25 @@
 {
     "name": "tracky",
     "version": "1.0.0",
-    "decsription": "A desktop system monitoring application",
+    "description": "A desktop system monitoring application",
     "main": "main.js",
     "scripts": {
-        "start": "electron ."
+        "start": "electron .",
+        "build": "electron-builder"
+    },
+    "build": {
+        "appId": "com.tracky.desktop",
+        "productName": "Tracky",
+        "directories": {
+            "output": "dist"
+        },
+        "win": {
+            "target": "nsis"
+        }
     },
     "devDependencies": {
-        "electron": "^45.3.4"
+        "electron": "^45.3.4",
+        "electron-builder": "^26.18.0"
     },
     "dependencies": {
         "chart.js": "^4.6.2",
